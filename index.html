@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GFT1 NEB Executive Briefing | GF Tech One</title>
+  <meta name="description" content="Executive briefing on the GFT1 Nebulizer system — plain-language overview of the device, three key components, and five prioritized action items for Kent Rhodes and GF Tech One leadership.">
+  <style>
+    :root {
+      --navy:   #1B4332;
+      --gold:   #D4A017;
+      --green:  #2D6B2D;
+      --lgreen: #E8F5E9;
+      --lgold:  #FFF8E1;
+      --cream:  #F5EDE0;
+      --white:  #FFFFFF;
+      --light:  #FAFAF8;
+      --border: #DDE3ED;
+      --text:   #1a2535;
+      --muted:  #5a6a80;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--text); background: var(--light); }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: #FEFCE8; padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 2px 8px rgba(0,0,0,.06);
+      min-height: 60px;
+    }
+    .nav-brand { display: flex; align-items: center; padding: .4rem 0; }
+    .nav-links { display: flex; gap: .15rem; flex-wrap: wrap; }
+    .nav-links a {
+      color: var(--navy); text-decoration: none; font-size: .78rem; font-weight: 600;
+      padding: .45rem .7rem; border-radius: 4px; letter-spacing: .03em;
+      transition: background .2s, color .2s; white-space: nowrap;
+    }
+    .nav-links a:hover { background: rgba(27,67,50,.1); }
+    .nav-links a.active { background: var(--navy); color: #fff; }
+    .nav-hamburger {
+      display: none; flex-direction: column; gap: 5px;
+      background: none; border: none; cursor: pointer; padding: .5rem;
+    }
+    .nav-hamburger span { display: block; width: 24px; height: 2px; background: #1B4332; border-radius: 2px; transition: transform .3s, opacity .3s; }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    @media (max-width: 768px) {
+      .nav-hamburger { display: flex; }
+      .nav-links {
+        display: none; position: fixed; top: 60px; left: 0; right: 0;
+        background: #FEFCE8; flex-direction: column;
+        padding: .5rem 0 1rem; box-shadow: 0 4px 12px rgba(0,0,0,.3); z-index: 99;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: .85rem 1.5rem; font-size: .95rem; border-bottom: 1px solid rgba(27,67,50,.08); }
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1B4332 0%, #2D5A3D 50%, #1a3a2a 100%);
+      color: #fff; padding: 4.5rem 2rem 3.5rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 30%, rgba(212,160,23,.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block; background: rgba(212,160,23,.18);
+      color: #FFD54F; font-size: .7rem; font-weight: 700;
+      letter-spacing: .12em; padding: .3rem 1rem; border-radius: 20px;
+      border: 1px solid rgba(212,160,23,.4); margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+    .hero h1 { font-size: 2.5rem; font-weight: 800; line-height: 1.12; margin-bottom: .6rem; }
+    .hero h1 span { color: #FFD54F; }
+    .hero-sub { color: #A5D6A7; font-size: 1rem; max-width: 580px; margin: 0 auto 2.25rem; line-height: 1.6; }
+    .hero-meta { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .hero-badge {
+      background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.15);
+      border-radius: 8px; padding: .55rem 1.1rem;
+      font-size: .74rem; color: #A5D6A7; font-weight: 600; letter-spacing: .04em;
+    }
+    .hero-badge strong { color: #fff; }
+
+    /* PAGE NAV */
+    .page-nav {
+      background: #FEFCE8; border-bottom: 1px solid var(--border);
+      padding: .55rem 2rem; display: flex; gap: .35rem; flex-wrap: wrap; align-items: center;
+    }
+    .page-nav a {
+      font-size: .74rem; font-weight: 600; color: var(--navy); text-decoration: none;
+      padding: .25rem .65rem; border-radius: 4px; white-space: nowrap;
+    }
+    .page-nav a:hover { background: var(--lgreen); }
+
+    /* LAYOUT */
+    section { max-width: 960px; margin: 0 auto; padding: 3.5rem 2rem; }
+    section + section { border-top: 1px solid var(--border); }
+
+    .section-tag {
+      display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .1em;
+      padding: .28rem .75rem; border-radius: 20px; margin-bottom: .65rem; text-transform: uppercase;
+    }
+    .tag-green { background: var(--lgreen); color: var(--navy); }
+    .tag-gold  { background: var(--lgold);  color: #8B6914; }
+    .tag-red   { background: #FFEBEE;       color: #B71C1C; }
+
+    h2 { font-size: 1.65rem; font-weight: 800; margin-bottom: .4rem; color: var(--navy); }
+    h3 { font-size: 1.05rem; font-weight: 700; color: var(--navy); margin: 1.5rem 0 .5rem; }
+    .section-intro { color: var(--muted); font-size: .96rem; margin-bottom: 1.75rem; max-width: 740px; line-height: 1.68; }
+    p { font-size: .92rem; color: var(--text); line-height: 1.68; margin-bottom: .85rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* CALLOUTS */
+    .callout {
+      border-radius: 8px; padding: 1.1rem 1.4rem; margin: 1.25rem 0;
+      display: flex; gap: .85rem; align-items: flex-start;
+    }
+    .callout-green { background: var(--lgreen); border-left: 4px solid var(--green); }
+    .callout-gold  { background: var(--lgold);  border-left: 4px solid var(--gold); }
+    .callout-navy  { background: var(--navy);   border-left: 4px solid #FFD54F; }
+    .callout-red   { background: #FFEBEE;       border-left: 4px solid #E53935; }
+    .callout-icon  { font-size: 1.3rem; line-height: 1; flex-shrink: 0; padding-top: .1rem; }
+    .callout p     { font-size: .88rem; line-height: 1.62; margin: 0; }
+    .callout-navy p { color: #A5D6A7; }
+    .callout strong { display: block; font-size: .83rem; font-weight: 700; margin-bottom: .25rem; color: var(--navy); }
+    .callout-navy strong { color: #FFD54F; }
+
+    /* COMPONENT CARDS */
+    .component-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem;
+    }
+    @media (max-width: 720px) { .component-grid { grid-template-columns: 1fr; } }
+    .component-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.75rem 1.5rem; position: relative; overflow: hidden;
+    }
+    .component-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    }
+    .component-card.device::before { background: var(--navy); }
+    .component-card.pod::before    { background: var(--green); }
+    .component-card.app::before    { background: var(--gold); }
+    .component-number {
+      font-size: .65rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: .5rem;
+    }
+    .component-icon { font-size: 2rem; margin-bottom: .75rem; display: block; }
+    .component-card h3 { font-size: 1.15rem; margin: 0 0 .6rem; color: var(--navy); }
+    .component-card .component-tagline {
+      font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: .85rem;
+    }
+    .device   .component-tagline { color: var(--navy); }
+    .pod      .component-tagline { color: var(--green); }
+    .app      .component-tagline { color: #8B6914; }
+    .component-card p { font-size: .88rem; line-height: 1.65; color: #3a4a3a; margin-bottom: .65rem; }
+    .component-card ul { padding-left: 1.1rem; margin-top: .5rem; }
+    .component-card ul li { font-size: .85rem; line-height: 1.6; color: #3a4a3a; margin-bottom: .3rem; }
+    .component-model-label {
+      margin-top: 1rem; font-size: .72rem; font-weight: 700; color: var(--muted);
+      text-transform: uppercase; letter-spacing: .07em; border-top: 1px solid var(--border);
+      padding-top: .75rem;
+    }
+    .component-model-value { font-size: .83rem; font-weight: 700; color: var(--navy); }
+
+    /* ACTION ITEMS */
+    .action-list { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .action-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      display: flex; gap: 1.25rem; padding: 1.5rem; align-items: flex-start;
+    }
+    .action-num {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800; color: #fff;
+    }
+    .action-item:nth-child(1) .action-num { background: #B71C1C; }
+    .action-item:nth-child(2) .action-num { background: #E65100; }
+    .action-item:nth-child(3) .action-num { background: var(--gold); color: var(--navy); }
+    .action-item:nth-child(4) .action-num { background: var(--green); }
+    .action-item:nth-child(5) .action-num { background: var(--navy); }
+    .action-body { flex: 1; }
+    .action-urgency {
+      display: inline-block; font-size: .65rem; font-weight: 800; letter-spacing: .1em;
+      text-transform: uppercase; border-radius: 4px; padding: .15rem .5rem; margin-bottom: .5rem;
+    }
+    .urgency-now    { background: #FFEBEE; color: #B71C1C; }
+    .urgency-week   { background: #FFF3E0; color: #E65100; }
+    .urgency-month  { background: var(--lgold); color: #8B6914; }
+    .urgency-quarter{ background: var(--lgreen); color: var(--navy); }
+    .urgency-perm   { background: #EDE7F6; color: #4527A0; }
+    .action-body h3 { font-size: 1rem; font-weight: 800; color: var(--navy); margin: 0 0 .4rem; }
+    .action-body p  { font-size: .88rem; line-height: 1.65; color: #3a4a3a; margin-bottom: .5rem; }
+    .action-body p:last-child { margin-bottom: 0; }
+    .action-why {
+      font-size: .82rem; color: var(--muted); border-top: 1px solid var(--border);
+      margin-top: .75rem; padding-top: .65rem; font-style: italic;
+    }
+
+    /* QUOTE BLOCK */
+    .quote-block {
+      background: var(--navy); border-radius: 10px; padding: 1.5rem 1.85rem;
+      margin: 1.75rem 0; color: #A5D6A7; font-size: 1rem;
+      font-style: italic; line-height: 1.7; border-left: 4px solid #FFD54F;
+    }
+    .quote-attr { display: block; margin-top: .65rem; font-size: .78rem; font-style: normal; font-weight: 700; color: #FFD54F; }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy); color: rgba(255,255,255,.75);
+      text-align: center; padding: 2.5rem 2rem;
+    }
+    .footer-tagline { font-size: .82rem; margin-bottom: .5rem; }
+    .footer-tagline a { color: #FFD54F; text-decoration: none; font-weight: 600; }
+    .footer-legal { font-size: .72rem; color: rgba(255,255,255,.4); }
+    .footer-legal a { color: rgba(255,255,255,.65); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <img src="GFTO_logo_479_144.png" alt="GF Tech One" style="height:42px;" onerror="this.outerHTML='<span style=\'font-size:.85rem;font-weight:800;color:#1B4332;letter-spacing:.04em;\'>GF TECH ONE</span>'">
+  </div>
+  <button class="nav-hamburger" onclick="toggleNav()" aria-label="Open navigation"><span></span><span></span><span></span></button>
+  <div class="nav-links">
+    <a href="index.html" class="active">NEB Briefing</a>
+    <a href="../policy-tracker/index.html">Compliance Engine</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-tag">Executive Briefing — Confidential</div>
+  <h1>The GFT1 Nebulizer<br><span>What It Is. Why It Matters. What to Do Next.</span></h1>
+  <p class="hero-sub">A plain-language briefing for Kent Rhodes, CEO of GF Tech One — written from the perspective of a nicotine vape engineer who understands the FDA and what it takes to win.</p>
+  <div class="hero-meta">
+    <div class="hero-badge"><strong>3</strong> Core Components</div>
+    <div class="hero-badge"><strong>5</strong> Action Items</div>
+    <div class="hero-badge"><strong>3</strong> Addressable Markets</div>
+    <div class="hero-badge">Prepared by <strong>Horsepower AI</strong></div>
+  </div>
+</div>
+
+<div class="page-nav">
+  <a href="#summary">Executive Summary</a>
+  <a href="#components">The Three Components</a>
+  <a href="#actions">Action Items</a>
+</div>
+
+<!-- SECTION 1: EXECUTIVE SUMMARY -->
+<section id="summary">
+  <span class="section-tag tag-green">Section 1</span>
+  <h2>Executive Summary</h2>
+  <p class="section-intro">What the NEB is, why it matters, and what it means for GF Tech One — in plain language.</p>
+
+  <p>The GFT1 Nebulizer — we call it "The NEB" — is a precision inhaler that turns liquid nicotine into a fine, controlled mist. It does not burn anything. It does not produce smoke. It uses a tiny vibrating element — called <strong>piezoelectric atomization</strong> — that works the same way medical inhalers do in hospitals.</p>
+
+  <p>That one fact changes everything.</p>
+
+  <p>Here's why: The vape industry is in a war with the FDA right now. The FDA has rejected hundreds of thousands of vape products under a process called the <strong>PMTA</strong> — Pre-Market Tobacco Application. Most companies are losing that war because they built products designed to be fun, not compliant. GFT1 made a different choice. The NEB was designed from the ground up to meet FDA standards. That means it is not trying to sneak through the regulatory system — it is built to succeed inside it.</p>
+
+  <div class="callout callout-navy">
+    <div class="callout-icon">⚡</div>
+    <div>
+      <strong>The Core Insight</strong>
+      <p>Every vape company is fighting the FDA. GFT1 built a device the FDA can actually work with. That is not a minor advantage — that is a structural moat that takes competitors years to cross.</p>
+    </div>
+  </div>
+
+  <p>The NEB runs on three parts: the device itself, a replaceable cartridge called a <strong>POD</strong>, and a <strong>phone app</strong> connected by Bluetooth. Together they create a system that can track how much is being used, control the dose, and collect the kind of data the FDA actually wants to see during the approval process.</p>
+
+  <p>This matters for two reasons. First, it makes the NEB very hard to copy. The combination of hardware, POD, and app creates a system that needs to be protected by a patent — <em>now</em>, before someone else files first. Second, the same platform can deliver cannabinoids, nutraceuticals, and eventually pharmaceutical compounds. <strong>One device. Three markets. Billions of dollars in total addressable revenue.</strong></p>
+
+  <p>The decision in front of GFT1 right now is which door to go through first — consumer nicotine, cannabis, or pharmaceutical. Each path has different rules, timelines, and costs. But they all start with the same hardware. That is the strategic advantage.</p>
+
+  <div class="callout callout-green">
+    <div class="callout-icon">🎯</div>
+    <div>
+      <strong>The Bottom Line</strong>
+      <p>The NEB is not a vape. It is a platform. The sooner that framing gets locked in — in patent filings, FDA conversations, and investor decks — the faster everything else moves. GFT1 has a genuine first-mover advantage in a space most companies are afraid to enter. The window is open right now.</p>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    "Most vape companies are trying to outrun the FDA. GFT1 built something the FDA can actually approve. That is a completely different business — and a completely different outcome."
+    <span class="quote-attr">— Assessment by Horsepower AI, May 2026</span>
+  </div>
+</section>
+
+<!-- SECTION 2: THREE COMPONENTS -->
+<section id="components">
+  <span class="section-tag tag-gold">Section 2</span>
+  <h2>The Three Components</h2>
+  <p class="section-intro">The NEB is a system, not just a device. All three parts work together — and all three are important for the FDA, the business model, and the patent.</p>
+
+  <div class="component-grid">
+
+    <div class="component-card device">
+      <div class="component-number">Component 01</div>
+      <span class="component-icon">📱</span>
+      <h3>The Device</h3>
+      <div class="component-tagline">The Hardware Platform</div>
+      <p>The handheld unit. This is what the customer holds. It uses piezoelectric vibration — think of it like a tiny speaker that vibrates so fast it turns liquid into mist — to atomize the liquid in the POD into a clean, breathable cloud.</p>
+      <p>No flame. No coil. No combustion. That is the key difference from every traditional vape on the market.</p>
+      <ul>
+        <li>Piezoelectric atomization — no burning</li>
+        <li>Bluetooth connectivity to the phone app</li>
+        <li>Reusable, rechargeable housing</li>
+        <li>POD-compatible cartridge slot</li>
+        <li>Controlled, consistent dose delivery</li>
+      </ul>
+      <div class="component-model-label">Business Model Analogy</div>
+      <div class="component-model-value">The Razor</div>
+    </div>
+
+    <div class="component-card pod">
+      <div class="component-number">Component 02</div>
+      <span class="component-icon">💊</span>
+      <h3>The POD</h3>
+      <div class="component-tagline">The Proprietary Cartridge</div>
+      <p>The replaceable cartridge that snaps into the device. It holds the liquid — nicotine, cannabinoids, or nutraceuticals depending on the market. GFT1 controls what goes in the POD, which means GFT1 controls the ecosystem.</p>
+      <p>Customers buy the device once. They buy PODs forever. That is a recurring revenue stream that scales with the user base.</p>
+      <ul>
+        <li>GFT1-controlled formulation</li>
+        <li>Locked to the GFT1 device (proprietary fit)</li>
+        <li>Adaptable: nicotine, cannabinoids, nutraceuticals</li>
+        <li>Controlled dosage per cartridge</li>
+        <li>Subscription and refill model potential</li>
+      </ul>
+      <div class="component-model-label">Business Model Analogy</div>
+      <div class="component-model-value">The Razor Blade</div>
+    </div>
+
+    <div class="component-card app">
+      <div class="component-number">Component 03</div>
+      <span class="component-icon">📡</span>
+      <h3>The Phone App</h3>
+      <div class="component-tagline">The Regulatory Asset</div>
+      <p>Connected via Bluetooth. Tracks usage. Controls dose. Gives the user feedback. And critically — it creates a <strong>data record</strong> the FDA can use to evaluate safety over time.</p>
+      <p>This is not a nice-to-have feature. For any company pursuing PMTA approval or a pharmaceutical pathway, usage data is evidence. The app turns every customer interaction into a compliance advantage.</p>
+      <ul>
+        <li>Real-time usage tracking</li>
+        <li>Dose control and session limits</li>
+        <li>User history and pattern data</li>
+        <li>FDA-reportable data architecture</li>
+        <li>Consumer personalization layer</li>
+      </ul>
+      <div class="component-model-label">Business Model Analogy</div>
+      <div class="component-model-value">The Data Moat</div>
+    </div>
+
+  </div>
+
+  <div class="callout callout-gold" style="margin-top:2rem;">
+    <div class="callout-icon">🔗</div>
+    <div>
+      <strong>Why the System Matters More Than Any Single Part</strong>
+      <p>A competitor can build a vape device. A competitor can make a cartridge. A competitor can build an app. But replicating all three — integrated, patented, and FDA-aligned — is a two to three year engineering and regulatory project. That is the moat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: ACTION ITEMS -->
+<section id="actions">
+  <span class="section-tag tag-red">Section 3</span>
+  <h2>Five Action Items</h2>
+  <p class="section-intro">Prioritized by urgency. The first two cannot wait. The rest are this quarter. All five are load-bearing — skipping any one of them creates a problem that is much harder to fix later.</p>
+
+  <div class="action-list">
+
+    <div class="action-item">
+      <div class="action-num">1</div>
+      <div class="action-body">
+        <span class="action-urgency urgency-now">Do This Week</span>
+        <h3>File a Provisional Patent — Now</h3>
+        <p>A provisional patent gives GFT1 a 12-month protected window to finalize the full patent application. The date of filing becomes the official priority date — meaning GFT1 owns the idea from that day forward, even if the full patent takes another year.</p>
+        <p>The piezoelectric atomization system combined with the Bluetooth-connected app and the proprietary POD architecture is a novel combination. It is patentable today. Every week you wait is a week a competitor can file first and own the space you built.</p>
+        <p class="action-why">Why it cannot wait: Patent priority is first-to-file in the US. Someone else filing first — even one week before you — means they own the IP. There is no recovery from that.</p>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">2</div>
+      <div class="action-body">
+        <span class="action-urgency urgency-week">This Week</span>
+        <h3>Pick Your First Market — Consumer or Pharma</h3>
+        <p>The NEB can go consumer (nicotine or cannabis) or pharmaceutical (prescription, clinical trials). These are two completely different regulatory pathways, two different price points, and two different investor stories.</p>
+        <p>You cannot build both at the same time without slowing down everything. The consumer path is faster to revenue. The pharma path is more defensible, more valuable, and harder to copy — but it takes longer and costs more. Pick one primary path and build toward it. The other path stays in the roadmap, but it is not the first door.</p>
+        <p class="action-why">Why it cannot wait: Every decision downstream — patent language, FDA strategy, manufacturing specs, investor pitch, and team hiring — flows from this choice. Leaving it open means making no decision correctly.</p>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">3</div>
+      <div class="action-body">
+        <span class="action-urgency urgency-month">This Month</span>
+        <h3>Lock the Feature List — Write the MVP Spec</h3>
+        <p>Stop adding features to the device and app. Define exactly what the Minimum Viable Product (MVP) is for the first manufacturing run. Every feature you add after this point delays the patent, delays FDA review, and increases manufacturing cost.</p>
+        <p>Write a one-page spec document: what the device does, what the app shows, what the POD contains, and what it does not do. Then stop. That is what you build first. Everything else is version two.</p>
+        <p class="action-why">Why it matters: Feature creep is how hardware companies die. The NEB's strategic value is in the system, not the feature count. A simpler product shipped faster wins over a complex product shipped late.</p>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">4</div>
+      <div class="action-body">
+        <span class="action-urgency urgency-quarter">This Quarter</span>
+        <h3>Request an FDA Pre-Submission Meeting</h3>
+        <p>The FDA offers free pre-submission meetings for companies developing tobacco-related products. In this meeting, you can ask the FDA exactly what data, testing, and documentation they will require for PMTA approval — before you spend a dollar building the submission.</p>
+        <p>This is not a negotiation. It is an intelligence-gathering meeting. You learn the rules of the game directly from the referee. Companies that skip this step often spend $500,000 to $1,000,000 on a submission that gets rejected for a requirement they could have known about in advance.</p>
+        <p class="action-why">Why it matters: The FDA pre-submission process is free, official, and sets the foundation for everything that follows. Request the meeting as soon as the form factor decision is made and the provisional patent is filed.</p>
+      </div>
+    </div>
+
+    <div class="action-item">
+      <div class="action-num">5</div>
+      <div class="action-body">
+        <span class="action-urgency urgency-perm">Permanent Decision</span>
+        <h3>Keep Consumer and Pharma Completely Separate</h3>
+        <p>If GFT1 sells a consumer nicotine device and tries to get the same device approved as a pharmaceutical delivery system, the FDA will treat the pharma device as a tobacco product — because it is manufactured and sold by a tobacco company. Those are two completely different agencies inside the FDA, with different approval standards and different legal definitions.</p>
+        <p>Build two separate entities if you go both directions: one company for the consumer market, one for pharma and medical. This is not optional. Mixing them does not slow down the pharma play — it kills it entirely.</p>
+        <p class="action-why">Why it is permanent: This is a structural decision that cannot be undone once either regulatory track begins. The consumer brand and the medical brand must be legally distinct from day one.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout callout-navy" style="margin-top:2rem;">
+    <div class="callout-icon">🗓</div>
+    <div>
+      <strong>The 30-Day Priority Window</strong>
+      <p>Items 1 and 2 need to happen this week. Item 3 follows immediately after. By day 30, GFT1 should have a provisional patent on file, a clear market entry decision, and a locked MVP spec. That positions the company to request the FDA pre-submission meeting in Q3 — and to walk into every investor conversation with a defensible, credible story.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-tagline">
+    GFT1 NEB Executive Briefing — prepared by <a href="#">Horsepower AI</a> for GF Tech One.
+    <a href="mailto:jeff.najar@horsepowermarketing.com">Contact us →</a>
+  </p>
+  <p class="footer-legal">
+    Confidential. For internal use by GF Tech One leadership only.
+    &nbsp;·&nbsp; Not legal advice. Not investment advice.
+    &nbsp;·&nbsp; Prepared May 2026.
+  </p>
+</footer>
+
+<script>
+function toggleNav(){
+  var btn = document.querySelector('.nav-hamburger');
+  var links = document.querySelector('.nav-links');
+  btn.classList.toggle('open');
+  links.classList.toggle('open');
+}
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('nav')) {
+    document.querySelector('.nav-hamburger').classList.remove('open');
+    document.querySelector('.nav-links').classList.remove('open');
+  }
+});
+</script>
+</body>
+</html>

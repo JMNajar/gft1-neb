@@ -1,0 +1,9 @@
+# Research docs and source assets — stored locally, not deployed
+*.docx
+*.pdf
+*.pptx
+*.txt
+3 Market  VIDEO Slides FF/
+Presentation_Assets/
+neb_architecture_diagram*.html
+~$*
